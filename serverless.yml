@@ -1,0 +1,13 @@
+service: telegram-bot
+
+provider:
+  name: aws
+  runtime: python3.8
+
+functions:
+  bot:
+    handler: bot.handler
+    events:
+      - http:
+          path: /webhook
+          method: get
